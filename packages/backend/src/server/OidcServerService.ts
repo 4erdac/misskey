@@ -12,6 +12,7 @@ import { OidcAuthService } from '@/core/OidcAuthService.js';
 import type Logger from '@/logger.js';
 import { LoggerService } from '@/core/LoggerService.js';
 import { UserEntityService } from '@/core/entities/UserEntityService.js';
+import { htmlSafeJsonStringify } from '@/misc/json-stringify-html-safe.js';
 import { SigninService } from './api/SigninService.js';
 import type { FastifyInstance, FastifyRequest, FastifyReply } from 'fastify';
 
@@ -164,7 +165,7 @@ export class OidcServerService {
 </head>
 <body>
 	<script>
-		localStorage.setItem('account', JSON.stringify(${JSON.stringify(account)}));
+		localStorage.setItem('account', JSON.stringify(${htmlSafeJsonStringify(account)}));
 		location.href = '/';
 	</script>
 </body>
